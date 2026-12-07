@@ -132,7 +132,7 @@ export default function LiveStream() {
       </section>
 
       {/* 2. Live Stream Countdown + Waiting Screen / Active YouTube Live */}
-      <BroadcastStage />
+      <BroadcastStage onLiveStatusChange={setIsLive} />
     </div>
   );
 }
