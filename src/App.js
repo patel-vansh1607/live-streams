@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
-import LiveStream from '../src/components/LiveStream/LiveStream';
-import Stream from '../src/components/Stream/Stream';
-import NotFound from './NotFound/NotFound';
+import LiveStream from './components/LiveStream/LiveStream';
+import Stream from './components/Stream/Stream';
+import NotFound from './components/NotFound/NotFound';
 import ComingSoon from './components/ComingSoon/ComingSoon';
+
+const SITE_URL = 'https://vanshpatel.site';
 
 const ROUTE_SEO = {
   '/': {
@@ -24,29 +26,62 @@ const ROUTE_SEO = {
   },
 };
 
-const DEFAULT_SEO = ROUTE_SEO['/live/rambhaben-premchand-shah'];
+const NOT_FOUND_SEO = {
+  title: '404 — Page Not Found | Vansh Patel',
+  description: 'This page does not exist on vanshpatel.site.',
+};
 
-function setMetaDescription(content) {
-  let metaTag = document.querySelector('meta[name="description"]');
-  if (!metaTag) {
-    metaTag = document.createElement('meta');
-    metaTag.setAttribute('name', 'description');
-    document.head.appendChild(metaTag);
+function setMetaByName(name, content) {
+  let tag = document.querySelector(`meta[name="${name}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute('name', name);
+    document.head.appendChild(tag);
   }
-  metaTag.setAttribute('content', content);
+  tag.setAttribute('content', content);
+}
+
+function setMetaByProperty(property, content) {
+  let tag = document.querySelector(`meta[property="${property}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute('property', property);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
+function setCanonicalUrl(url) {
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', url);
 }
 
 function BroadcastLayout() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const cleanPath = pathname.endsWith('/') && pathname.length > 1
-      ? pathname.slice(0, -1)
-      : pathname;
-    const seo = ROUTE_SEO[cleanPath] || DEFAULT_SEO;
+    const cleanPath =
+      pathname.endsWith('/') && pathname.length > 1
+        ? pathname.slice(0, -1)
+        : pathname;
+
+    const seo = ROUTE_SEO[cleanPath] || NOT_FOUND_SEO;
+    const canonicalUrl = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
 
     document.title = seo.title;
-    setMetaDescription(seo.description);
+    setMetaByName('description', seo.description);
+    setMetaByProperty('og:title', seo.title);
+    setMetaByProperty('og:description', seo.description);
+    setMetaByProperty('og:url', canonicalUrl);
+    setMetaByName('twitter:title', seo.title);
+    setMetaByName('twitter:description', seo.description);
+    setMetaByName('twitter:url', canonicalUrl);
+    setCanonicalUrl(canonicalUrl);
   }, [pathname]);
 
   return (
