@@ -1,13 +1,155 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  /* Core Surfaces (Cream / Ivory & Warm Dark Broadcast) */
+  --bg-page: #faf6ee;          /* Warm ivory/parchment background */
+  --bg-surface: #fffdf9;       /* Elevated card / schedule panel */
+  --bg-surface-muted: #f2ead9; /* Secondary panel / sidebar */
+  --bg-player: #161412;        /* Deep charcoal/espresso for live video player */
+  --bg-player-elevated: #231f1b;
+
+  /* Text Colors */
+  --text-primary: #241d16;     /* Rich dark espresso for high readability */
+  --text-secondary: #5c5144;   /* Warm slate/umber for metadata & timestamps */
+  --text-muted: #857867;       /* Subtitles, captions & helper text */
+  --text-on-dark: #fbf8f2;     /* Crisp cream text over dark player/badges */
+  --text-on-accent: #ffffff;
+
+  /* Brand & Invitation Accents (Antique Gold, Forest Green & Maroon) */
+  --accent-gold: #b88a2e;      /* Primary gold highlight */
+  --accent-gold-hover: #9c7220;
+  --accent-gold-soft: rgba(184, 138, 46, 0.14);
+
+  --accent-green: #24593b;     /* Botanical / emerald accent */
+  --accent-green-soft: rgba(36, 89, 59, 0.12);
+
+  --accent-maroon: #7a232b;    /* Deep burgundy / celebratory accent */
+  --accent-maroon-soft: rgba(122, 35, 43, 0.12);
+
+  /* Live Broadcast Status & Alerts */
+  --live-red: #d92d20;         /* Active "LIVE" badge & tally indicator */
+  --live-red-glow: rgba(217, 45, 32, 0.28);
+  --status-upcoming: #b88a2e;  /* Scheduled / starting soon */
+  --status-replay: #2a4d7a;    /* On-demand / replay badge */
+  --status-success: #1f6f43;
+  --status-warning: #c47f17;
+  --status-danger: #b42318;
+
+  /* Borders & Dividers */
+  --border-subtle: #e5dac5;
+  --border-strong: #cbb998;
+  --border-dark: rgba(251, 248, 242, 0.14);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(36, 29, 22, 0.06);
+  --shadow-md: 0 8px 24px rgba(36, 29, 22, 0.1);
+  --shadow-player: 0 14px 36px rgba(0, 0, 0, 0.35);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Optional Dark Mode Theme for Evening / Theater Viewing */
+[data-theme="dark"] {
+  --bg-page: #12100e;
+  --bg-surface: #1b1815;
+  --bg-surface-muted: #24201c;
+  --bg-player: #0c0b0a;
+  --bg-player-elevated: #1c1916;
+
+  --text-primary: #f7f2e7;
+  --text-secondary: #cbbFA9;
+  --text-muted: #9a8d79;
+
+  --accent-gold: #d4a43e;
+  --accent-gold-hover: #e2b552;
+  --accent-gold-soft: rgba(212, 164, 62, 0.16);
+
+  --accent-green: #3b8a5e;
+  --accent-green-soft: rgba(59, 138, 94, 0.18);
+
+  --accent-maroon: #b33944;
+  --accent-maroon-soft: rgba(179, 57, 68, 0.18);
+
+  --border-subtle: #2e2923;
+  --border-strong: #463e34;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Live Broadcast UI Helpers */
+.broadcast-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--live-red);
+  color: var(--text-on-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 4px var(--live-red-glow);
+}
+
+.live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--text-on-dark);
+}
+
+.stream-container {
+  background-color: var(--bg-player);
+  color: var(--text-on-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  box-shadow: var(--shadow-player);
+  overflow: hidden;
+}
+
+.schedule-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.schedule-card--active {
+  border-color: var(--accent-gold);
+  background-color: var(--accent-gold-soft);
+}
+
+.btn-gold {
+  background-color: var(--accent-gold);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-gold-hover);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-gold:hover {
+  background-color: var(--accent-gold-hover);
+  color: var(--text-on-dark);
 }
