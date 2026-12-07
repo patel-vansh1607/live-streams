@@ -3,6 +3,8 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'rea
 import './App.css';
 import LiveStream from '../src/components/LiveStream/LiveStream';
 import Stream from '../src/components/Stream/Stream';
+import NotFound from './NotFound/NotFound';
+import ComingSoon from './components/ComingSoon/ComingSoon';
 
 const ROUTE_SEO = {
   '/': {
@@ -59,9 +61,10 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<BroadcastLayout />}>
+          <Route path="/" element={<ComingSoon />} />
           <Route path="/live/rambhaben-premchand-shah" element={<LiveStream section="all" />} />
           <Route path="/live/rambhaben-premchand-shah/stream" element={<Stream />} />
-          <Route path="*" element={<Navigate to="" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>
