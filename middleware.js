@@ -3,7 +3,7 @@ const DEFAULT_IMAGE = `${SITE_ORIGIN}/og-preview.jpg`;
 
 const ROUTE_META = {
   '/live/rambhaben-premchand-shah': {
-    title: 'Rambhaben Premchand Shah 100th Birthday & Kanti Shah 30th Remembrance',
+    title: 'Rambhaben Premchand Shah 100th Birthday',
     description:
       'Celebrating Rambhaben Premchand Shah’s 100th birthday and Kanti Premchand Shah’s 30th remembrance on Sunday, Dec 20, 2026 at 10:00 AM EAT at The Shore Hotel, Nakuru.',
     image: DEFAULT_IMAGE,
