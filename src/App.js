@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
 import LiveStream from '../src/components/LiveStream/LiveStream';
 import Stream from '../src/components/Stream/Stream';
