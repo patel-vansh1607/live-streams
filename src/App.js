@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
-import LiveStream from './components/LiveStream/LiveStream';
 import Stream from './components/Stream/Stream';
 import NotFound from './components/NotFound/NotFound';
 import ComingSoon from './components/ComingSoon/ComingSoon';
@@ -10,25 +9,25 @@ const SITE_URL = 'https://vanshpatel.site';
 
 const ROUTE_SEO = {
   '/': {
-    title: 'Vansh Patel | Full-Stack Developer, UI/UX Designer & Media Creator',
+    title: 'Portfolio | Full-Stack Developer, UI/UX Designer & Media Creator',
     description:
-      'Official portfolio of Vansh Patel (vanshpatel.site) — web development, UI/UX design, video editing, photography, and live broadcast production.',
+      'Portfolio — web development, UI/UX design, video editing, photography, and live broadcast production.',
   },
   '/live/rambhaben-premchand-shah': {
-    title: 'Rambhaben Premchand Shah 100th Birthday & Kanti Shah 30th Remembrance | Live Broadcast',
+    title: 'Rambhaben Premchand Shah · 100',
     description:
-      'Celebrating the 100th birthday of Rambhaben Premchand Shah and remembering Kanti Premchand Shah on his 30th death anniversary on Sunday, 20th December 2026.',
+      'Celebrating the 100th birthday of Rambhaben Premchand Shah and remembering Kanti Premchand Shah on his 30th death anniversary on Sunday, 20 December 2026.',
   },
   '/live/rambhaben-premchand-shah/stream': {
     title: 'Live Stream Stage | Rambhaben Premchand Shah 100th & Kanti Shah 30th Remembrance',
     description:
-      'Live broadcast countdown and waiting screen from The Shore Hotel, Nakuru, Kenya on Sunday, 20th December 2026 at 10:00 AM EAT.',
+      'Live broadcast countdown and waiting screen from The Encore Hotel, Nakuru, Kenya on Sunday, 20 December 2026 at 10:00 EAT.',
   },
 };
 
 const NOT_FOUND_SEO = {
-  title: '404 — Page Not Found | Vansh Patel',
-  description: 'This page does not exist on vanshpatel.site.',
+  title: '404 — Page Not Found',
+  description: 'This page does not exist.',
 };
 
 function setMetaByName(name, content) {
@@ -59,6 +58,22 @@ function setCanonicalUrl(url) {
     document.head.appendChild(link);
   }
   link.setAttribute('href', url);
+}
+
+function TributeHtmlPage() {
+  return (
+    <iframe
+      src="/tribute.html"
+      title="Rambhaben Premchand Shah · 100"
+      style={{
+        width: '100%',
+        minHeight: '100vh',
+        height: '100%',
+        border: '0',
+        display: 'block',
+      }}
+    />
+  );
 }
 
 function BroadcastLayout() {
@@ -97,7 +112,7 @@ export default function App() {
       <Routes>
         <Route element={<BroadcastLayout />}>
           <Route path="/" element={<ComingSoon />} />
-          <Route path="/live/rambhaben-premchand-shah" element={<LiveStream section="all" />} />
+          <Route path="/live/rambhaben-premchand-shah" element={<TributeHtmlPage />} />
           <Route path="/live/rambhaben-premchand-shah/stream" element={<Stream />} />
           <Route path="*" element={<NotFound />} />
         </Route>

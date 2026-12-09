@@ -1,0 +1,521 @@
+/* ------------------------------------------------------------------
+   Rambhaben Premchand Shah · 100
+   ------------------------------------------------------------------ */
+
+:root {
+  --ivory: #F5F1E8;
+  --green: #193A30;
+  --gold: #B49A70;
+  --charcoal: #292923;
+
+  --ink-soft: rgba(41, 41, 35, 0.68);
+  --rule: rgba(41, 41, 35, 0.16);
+  --ivory-soft: rgba(245, 241, 232, 0.72);
+  --ivory-rule: rgba(245, 241, 232, 0.18);
+
+  --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --max: 1360px;
+  --section: clamp(5.5rem, 12vw, 11rem);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[hidden] { display: none !important; }
+
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, p, dl, dd { margin: 0; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+
+::selection { background: var(--green); color: var(--ivory); }
+
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+
+/* Shared ------------------------------------------------------------ */
+
+.label,
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.label--light { color: var(--ivory-soft); }
+
+/* Masthead ---------------------------------------------------------- */
+
+.masthead {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.75rem var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+.masthead__mark {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.masthead__nav { display: flex; gap: clamp(1.25rem, 3vw, 2.5rem); }
+
+.masthead__nav a {
+  font-size: 0.875rem;
+  text-decoration: none;
+  color: var(--ink-soft);
+  transition: color 0.2s ease;
+}
+
+.masthead__nav a:hover { color: var(--charcoal); }
+
+/* A. Hero ----------------------------------------------------------- */
+
+.hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) var(--section);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+}
+
+.hero__text {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__name {
+  margin-top: 1.5rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 8.6vw, 8.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+}
+
+.hero__name span {
+  display: block;
+  margin-top: 0.12em;
+  padding-left: 0.9em;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.52em;
+  letter-spacing: 0;
+}
+
+.hero__portrait {
+  grid-column: 7 / 13;
+  grid-row: 1 / span 2;
+  align-self: start;
+  margin-top: clamp(0rem, 3vw, 3rem);
+}
+
+/* The portrait was cut out onto white; multiply lets it sit directly on the paper. */
+.hero__portrait img {
+  width: 100%;
+  mix-blend-mode: multiply;
+  filter: brightness(1.012); /* lifts the 253-grey backdrop to true white so no edge shows */
+  /* The cut-out ends in hard edges at the bottom and sides of the sari;
+     two masks dissolve them into the paper instead. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+          mask-composite: intersect;
+  animation: portrait-in 1.6s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+/* One quiet entrance for the portrait only. */
+@keyframes portrait-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__portrait img { animation: none; }
+}
+
+.hero__details {
+  grid-column: 1 / 6;
+  grid-row: 2;
+  align-self: end;
+  padding-top: 3.5rem;
+}
+
+.hero__century {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 1.25rem;
+}
+
+.hero__numeral {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(5.5rem, 11vw, 10rem);
+  line-height: 0.8;
+  color: var(--gold);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+}
+
+.hero__years {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  color: var(--charcoal);
+}
+
+.hero__motto {
+  margin-top: 1.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.3;
+  max-width: 22ch;
+}
+
+.facts {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.facts dt {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: 0.35rem;
+}
+
+.facts dd { font-size: 0.9375rem; line-height: 1.55; }
+
+.hero__remembrance {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  max-width: 34ch;
+}
+
+/* B. Countdown ------------------------------------------------------ */
+
+.countdown {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--section);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  align-items: end;
+}
+
+.countdown__intro {
+  grid-column: 1 / 5;
+  padding-bottom: 0.9rem;
+}
+
+.countdown__when {
+  margin-top: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  line-height: 1.3;
+  max-width: 18ch;
+  font-variant-numeric: lining-nums;
+}
+
+.countdown__timer {
+  grid-column: 5 / 13;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--charcoal);
+}
+
+.countdown__timer[hidden] { display: none; }
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.25rem;
+}
+
+.unit + .unit { padding-left: clamp(0.75rem, 2vw, 2rem); }
+
+.unit__value {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3.25rem, 7.5vw, 7rem);
+  line-height: 0.9;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.unit__label {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.countdown__done {
+  grid-column: 5 / 13;
+  border-top: 1px solid var(--charcoal);
+  padding-top: 1.25rem;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.2;
+}
+
+.countdown__done a { font-style: italic; }
+
+/* C. Livestream ----------------------------------------------------- */
+
+.stream {
+  background: var(--green);
+  color: var(--ivory);
+}
+
+.stream__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+}
+
+.stream__text { grid-column: 1 / 5; }
+
+.stream__title {
+  margin-top: 1.25rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 5.5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.stream__body {
+  margin-top: 2rem;
+  color: var(--ivory-soft);
+  max-width: 34ch;
+}
+
+.stream__stage {
+  grid-column: 6 / 13;
+  margin-top: 0.5rem;
+}
+
+.stream__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #12291F;
+  border: 1px solid var(--ivory-rule);
+}
+
+.stream__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.stream__standby {
+  position: absolute;
+  inset: 0;
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stream__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--ivory-soft);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.stream__standby-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  line-height: 1.15;
+  max-width: 18ch;
+}
+
+.stream__help {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--ivory-soft);
+}
+
+.stream__help a {
+  color: var(--ivory);
+  text-decoration-color: var(--gold);
+  transition: text-decoration-color 0.2s ease;
+}
+
+.stream__help a:hover { text-decoration-color: var(--ivory); }
+
+/* D. In loving memory ---------------------------------------------- */
+
+.memory {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter);
+}
+
+.memory__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+/* Justified row: each figure grows in proportion to its photo's aspect
+   ratio, so every portrait shares one height and keeps its natural shape. */
+.memory__grid {
+  margin-top: clamp(3rem, 7vw, 6rem);
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: flex-start;
+}
+
+.portrait {
+  flex: var(--ratio, 1) 1 0;
+  min-width: 0;
+}
+
+/* A lighter feather than the hero: just enough that the paintings sit
+   in the page rather than on it. */
+.memory__break { display: none; }
+
+.portrait img {
+  width: 100%;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 90%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 90%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+          mask-composite: intersect;
+}
+
+.portrait figcaption {
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+/* E. Footer --------------------------------------------------------- */
+
+.footer {
+  /* The rule aligns with the content edges rather than running into the gutters. */
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--max) - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+
+.footer__line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.footer__hosts { font-size: 0.875rem; color: var(--ink-soft); }
+
+/* Tablet ------------------------------------------------------------ */
+
+@media (max-width: 960px) {
+  .hero__text { grid-column: 1 / -1; }
+  .hero__portrait { grid-column: 4 / 13; grid-row: 2; margin-top: 2.5rem; }
+  .hero__details { grid-column: 1 / 10; grid-row: 3; padding-top: 3rem; }
+
+  .countdown__intro { grid-column: 1 / -1; padding-bottom: 2rem; }
+  .countdown__timer,
+  .countdown__done { grid-column: 1 / -1; }
+
+  .stream__text { grid-column: 1 / 10; }
+  .stream__stage { grid-column: 1 / -1; margin-top: 3.5rem; }
+
+  /* Four across gets too small here: two justified pairs instead. */
+  .memory__grid { flex-wrap: wrap; row-gap: 1.5rem; } /* break row adds a second gap */
+  .memory__break { display: block; flex-basis: 100%; height: 0; }
+}
+
+/* Phone ------------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .hide-sm { display: none; }
+
+  .masthead { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .masthead__mark { font-size: 1.125rem; }
+
+  .hero__name span { padding-left: 0.6em; }
+  .hero__portrait { grid-column: 2 / 13; }
+  .hero__details { grid-column: 1 / -1; }
+
+  .unit + .unit { padding-left: 0.5rem; }
+  .unit__value { font-size: clamp(2.5rem, 12vw, 3.25rem); }
+  .unit__label { font-size: 0.75rem; }
+
+  .stream__text { grid-column: 1 / -1; }
+
+  .memory__grid { flex-direction: column; gap: 3rem; }
+  .memory__break { display: none; }
+  .portrait { flex: none; width: 100%; }
+
+  .footer { flex-direction: column; }
+}
