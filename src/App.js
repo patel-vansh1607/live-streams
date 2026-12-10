@@ -4,6 +4,7 @@ import './App.css';
 import Stream from './components/Stream/Stream';
 import NotFound from './components/NotFound/NotFound';
 import ComingSoon from './components/ComingSoon/ComingSoon';
+import Main from './components/Main/Main';
 
 const SITE_URL = 'https://vanshpatel.site';
 
@@ -112,7 +113,7 @@ export default function App() {
       <Routes>
         <Route element={<BroadcastLayout />}>
           <Route path="/" element={<ComingSoon />} />
-          <Route path="/live/rambhaben-premchand-shah" element={<TributeHtmlPage />} />
+          <Route path="/live/rambhaben-premchand-shah" element={<Main />} />
           <Route path="/live/rambhaben-premchand-shah/stream" element={<Stream />} />
           <Route path="*" element={<NotFound />} />
         </Route>
