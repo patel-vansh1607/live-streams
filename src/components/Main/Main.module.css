@@ -452,7 +452,62 @@
   text-align: left;
 }
 
-.stream__frame iframe {
+.stream__liveWrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0d1d17;
+}
+
+.stream__liveBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.6rem 0.9rem;
+  background: #12291f;
+  border-bottom: 1px solid var(--ivory-rule);
+}
+
+.stream__live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff4d4d;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+  animation: live-pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes live-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.stream__playerBox {
+  position: relative;
+  flex: 1;
+  width: 100%;
+}
+
+.stream__playerBox iframe {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -460,9 +515,36 @@
   border: 0;
 }
 
+.stream__standbyMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.stream__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #12291f;
+}
+
+.stream__videoScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 41, 31, 0.82) 0%,
+    rgba(18, 41, 31, 0.36) 55%,
+    rgba(18, 41, 31, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
 .stream__standby {
   position: absolute;
   inset: 0;
+  z-index: 1;
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
   display: flex;
   flex-direction: column;

@@ -7,14 +7,64 @@ import kantilalImg from "../../images/kantilal-premchand-shah.webp";
 import jyoshnaImg from "../../images/jyoshna-chandrakant-shah.webp";
 import rajviImg from "../../images/rajvi-kirit-shah.jpg";
 
-const PAGE_TITLE = "Rambhaben Premchand Shah · 100";
-const TARGET_DATE = new Date("2026-12-20T10:00:00+03:00").getTime();
+// ==========================================
+// EDITABLE PAGE TEXT & DEFAULTS
+// ==========================================
+const PAGE_COPY = {
+  pageTitle: "Rambhaben Premchand Shah · 100",
+  brandMark: "Rambhaben Premchand Shah",
+  navDay: "The day",
+  navLivestream: "Livestream",
+  navMemory: "In memory",
 
-// ==========================================
-// LIVESTREAM TOGGLE (Switch ON / OFF here)
-// ==========================================
-const IS_STREAM_LIVE = false; // Set to `false` for Standby screen, `true` for YouTube Live
-const YOUTUBE_VIDEO_ID = ""; // Replace with your actual YouTube Live ID
+  heroEyebrow: "Our grandmother is celebrating her hundredth birthday",
+  heroFirstName: "Rambhaben",
+  heroLastName: "Premchand Shah",
+  heroYearsLabel: "years",
+  heroMotto: "A century of love, strength and inspiration.",
+  dateLabel: "Date",
+  dateValueLine1: "Sunday, 20 December 2026",
+  dateValueLine2: "10:00 EAT onwards",
+  venueLabel: "Venue",
+  venueValueLine1: "The Encore Hotel",
+  venueValueLine2: "Nakuru, Kenya",
+  heroRemembrance: "And remembering Kanti Premchand Shah on his 30th death anniversary.",
+
+  countdownLabel: "Until we gather",
+  countdownWhen: "Sunday 20 December 2026, 10:00 East Africa Time",
+  countdownDonePrefix: "The celebration has begun.",
+  countdownDoneLink: "Join the livestream",
+
+  streamLabel: "Livestream",
+  streamTitle: "Celebrate with us.",
+  streamBody:
+    "The celebration will be broadcast live from The Encore Hotel, Nakuru, on Sunday 20 December 2026 from 10:00 EAT. Wherever you are, you are with us.",
+  liveBadgeText: "LIVE",
+  defaultStandbyBadge: "Standby",
+  defaultStandbyMessage: "The live stream will appear here, please wait.",
+  defaultWaitingVideoUrl: "https://vansh.yogisportscomplex.co.ke/videos/waiting-loop.mp4",
+  offlineBadgeText: "Offline",
+  offlineMessage: "The broadcast is currently offline.",
+  helpPrefix: "Having technical difficulties? Message Vansh Patel -",
+  helpPhoneDisplay: "0748 660 944",
+  helpWhatsAppUrl: "https://wa.me/254748660944",
+
+  memoryTitle: "In loving memory",
+  footerLine: "With love, from the family.",
+  footerHosts: "Hosted by Chandni, Kirit, Ashok, Anand & Akash",
+};
+
+const TARGET_DATE = new Date("2026-12-20T10:00:00+03:00").getTime();
+const STREAM_API_URL = "https://vansh.yogisportscomplex.co.ke/api/stream.php";
+
+const DEFAULT_STREAM = {
+  stream_mode: "standby_video",
+  standby_title: PAGE_COPY.defaultStandbyMessage,
+  standby_subtext: PAGE_COPY.defaultStandbyBadge,
+  local_video_url: PAGE_COPY.defaultWaitingVideoUrl,
+  youtube_video_id: "",
+  autoplay: true,
+};
 
 const MEMORIAL_PORTRAITS = [
   {
@@ -62,11 +112,10 @@ function getTimeRemaining() {
 
 export default function Main() {
   const [timeLeft, setTimeLeft] = useState(getTimeRemaining);
-
-  const showStream = IS_STREAM_LIVE && Boolean(YOUTUBE_VIDEO_ID.trim());
+  const [stream, setStream] = useState(DEFAULT_STREAM);
 
   useEffect(() => {
-    document.title = PAGE_TITLE;
+    document.title = PAGE_COPY.pageTitle;
   }, []);
 
   useEffect(() => {
@@ -76,14 +125,125 @@ export default function Main() {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    let active = true;
+
+    async function fetchStreamSettings() {
+      try {
+        const res = await fetch(`${STREAM_API_URL}?t=${Date.now()}`, {
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && data.ok && data.settings) {
+          setStream({
+            ...DEFAULT_STREAM,
+            ...data.settings,
+            local_video_url:
+              data.settings.local_video_url || PAGE_COPY.defaultWaitingVideoUrl,
+          });
+        }
+      } catch {
+        // Keep current stream state if polling fails temporarily
+      }
+    }
+
+    fetchStreamSettings();
+    const poll = setInterval(fetchStreamSettings, 8000);
+
+    return () => {
+      active = false;
+      clearInterval(poll);
+    };
+  }, []);
+
+  const standbyBadgeLabel = stream.standby_subtext || PAGE_COPY.defaultStandbyBadge;
+  const standbyMessageLabel = stream.standby_title || PAGE_COPY.defaultStandbyMessage;
+  const waitingVideoSrc = stream.local_video_url || PAGE_COPY.defaultWaitingVideoUrl;
+
+  function renderStreamStage() {
+    if (stream.stream_mode === "youtube" && stream.youtube_video_id) {
+      const autoplayParam = stream.autoplay ? "1" : "0";
+      return (
+        <div className={styles.stream__liveWrap}>
+          <div className={styles.stream__liveBar}>
+            <span className={styles["stream__live-badge"]}>
+              <span className={styles["live-dot"]} aria-hidden="true"></span>
+              {PAGE_COPY.liveBadgeText}
+            </span>
+          </div>
+          <div className={styles.stream__playerBox}>
+            <iframe
+              src={`https://www.youtube.com/embed/${stream.youtube_video_id}?autoplay=${autoplayParam}&rel=0`}
+              title="Rambhaben Premchand Shah 100th Birthday Livestream"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      );
+    }
+
+    if (stream.stream_mode === "standby_video" && waitingVideoSrc) {
+      return (
+        <div className={styles.stream__standbyMedia}>
+          <video
+            className={styles.stream__video}
+            src={waitingVideoSrc}
+            autoPlay
+            loop
+            muted
+            playsInline
+          />
+          <div className={styles.stream__videoScrim} aria-hidden="true"></div>
+          <div className={styles.stream__standby} data-stream-standby>
+            <p className={styles.stream__status}>
+              <span className={styles.dot} aria-hidden="true"></span>
+              {standbyBadgeLabel}
+            </p>
+            <p className={styles["stream__standby-title"]}>
+              {standbyMessageLabel}
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    if (stream.stream_mode === "off") {
+      return (
+        <div className={styles.stream__standby} data-stream-standby>
+          <p className={styles.stream__status}>
+            <span className={styles.dot} aria-hidden="true"></span>
+            {PAGE_COPY.offlineBadgeText}
+          </p>
+          <p className={styles["stream__standby-title"]}>
+            {PAGE_COPY.offlineMessage}
+          </p>
+        </div>
+      );
+    }
+
+    return (
+      <div className={styles.stream__standby} data-stream-standby>
+        <p className={styles.stream__status}>
+          <span className={styles.dot} aria-hidden="true"></span>
+          {standbyBadgeLabel}
+        </p>
+        <p className={styles["stream__standby-title"]}>
+          {standbyMessageLabel}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <>
       <header className={styles.masthead}>
-        <a className={styles.masthead__mark} href="#top">Rambhaben Premchand Shah</a>
+        <a className={styles.masthead__mark} href="#top">{PAGE_COPY.brandMark}</a>
         <nav className={styles.masthead__nav} aria-label="Sections">
-          <a href="#countdown" className={styles["hide-sm"]}>The day</a>
-          <a href="#livestream">Livestream</a>
-          <a href="#memory" className={styles["hide-sm"]}>In memory</a>
+          <a href="#countdown" className={styles["hide-sm"]}>{PAGE_COPY.navDay}</a>
+          <a href="#livestream">{PAGE_COPY.navLivestream}</a>
+          <a href="#memory" className={styles["hide-sm"]}>{PAGE_COPY.navMemory}</a>
         </nav>
       </header>
 
@@ -92,33 +252,33 @@ export default function Main() {
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.hero__left}>
             <div className={styles.hero__text}>
-              <p className={styles.eyebrow}>Our grandmother is celebrating her hundredth birthday</p>
+              <p className={styles.eyebrow}>{PAGE_COPY.heroEyebrow}</p>
               <h1 id="hero-title" className={styles.hero__name}>
-                Rambhaben
-                <span>Premchand Shah</span>
+                {PAGE_COPY.heroFirstName}
+                <span>{PAGE_COPY.heroLastName}</span>
               </h1>
             </div>
 
             <div className={styles.hero__details}>
               <p className={styles.hero__century}>
                 <span className={styles.hero__numeral}>100</span>
-                <span className={styles.hero__years}>years</span>
+                <span className={styles.hero__years}>{PAGE_COPY.heroYearsLabel}</span>
               </p>
-              <p className={styles.hero__motto}>A century of love, strength and inspiration.</p>
+              <p className={styles.hero__motto}>{PAGE_COPY.heroMotto}</p>
 
               <dl className={styles.facts}>
                 <div>
-                  <dt>Date</dt>
-                  <dd>Sunday, 20 December 2026<br />10:00 EAT onwards</dd>
+                  <dt>{PAGE_COPY.dateLabel}</dt>
+                  <dd>{PAGE_COPY.dateValueLine1}<br />{PAGE_COPY.dateValueLine2}</dd>
                 </div>
                 <div>
-                  <dt>Venue</dt>
-                  <dd>The Encore Hotel<br />Nakuru, Kenya</dd>
+                  <dt>{PAGE_COPY.venueLabel}</dt>
+                  <dd>{PAGE_COPY.venueValueLine1}<br />{PAGE_COPY.venueValueLine2}</dd>
                 </div>
               </dl>
 
               <p className={styles.hero__remembrance}>
-                And remembering Kanti Premchand Shah on his 30th death anniversary.
+                {PAGE_COPY.heroRemembrance}
               </p>
             </div>
           </div>
@@ -137,8 +297,8 @@ export default function Main() {
         {/* B. Countdown */}
         <section id="countdown" className={styles.countdown} aria-labelledby="countdown-title">
           <div className={styles.countdown__intro}>
-            <h2 id="countdown-title" className={styles.label}>Until we gather</h2>
-            <p className={styles.countdown__when}>Sunday 20 December 2026, 10:00 East Africa Time</p>
+            <h2 id="countdown-title" className={styles.label}>{PAGE_COPY.countdownLabel}</h2>
+            <p className={styles.countdown__when}>{PAGE_COPY.countdownWhen}</p>
           </div>
 
           <div
@@ -167,7 +327,7 @@ export default function Main() {
           </div>
 
           <p className={styles.countdown__done} data-countdown-done hidden={!timeLeft.finished}>
-            The celebration has begun. <a href="#livestream">Join the livestream</a>
+            {PAGE_COPY.countdownDonePrefix} <a href="#livestream">{PAGE_COPY.countdownDoneLink}</a>
           </p>
         </section>
 
@@ -175,38 +335,21 @@ export default function Main() {
         <section id="livestream" className={styles.stream} aria-labelledby="stream-title">
           <div className={styles.stream__inner}>
             <div className={styles.stream__text}>
-              <p className={`${styles.label} ${styles["label--light"]}`}>Livestream</p>
-              <h2 id="stream-title" className={styles.stream__title}>Celebrate with&nbsp;us.</h2>
+              <p className={`${styles.label} ${styles["label--light"]}`}>{PAGE_COPY.streamLabel}</p>
+              <h2 id="stream-title" className={styles.stream__title}>{PAGE_COPY.streamTitle}</h2>
               <p className={styles.stream__body}>
-                The celebration will be broadcast live from <strong>The Encore Hotel, Nakuru</strong>,
-                on <strong>Sunday 20 December 2026</strong> from 10:00 EAT. <br></br>Wherever you are, you are with us.
+                {PAGE_COPY.streamBody}
               </p>
             </div>
 
             <div className={styles.stream__stage}>
               <div className={styles.stream__frame} data-stream-frame>
-                {showStream ? (
-                  <iframe
-                    src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=0&rel=0`}
-                    title="Rambhaben Premchand Shah 100th Birthday Livestream"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                ) : (
-                  <div className={styles.stream__standby} data-stream-standby>
-                    <p className={styles.stream__status}>
-                      <span className={styles.dot} aria-hidden="true"></span>Standby
-                    </p>
-                    <p className={styles["stream__standby-title"]}>
-                      The live stream will appear here, please wait.
-                    </p>
-                  </div>
-                )}
+                {renderStreamStage()}
               </div>
               <p className={styles.stream__help}>
-                Having technical difficulties? Message <strong>Vansh Patel</strong> - {" "}
-                <a href="https://wa.me/254748660944" target="_blank" rel="noopener noreferrer">
-                  0748 660 944
+                {PAGE_COPY.helpPrefix}{" "}
+                <a href={PAGE_COPY.helpWhatsAppUrl} target="_blank" rel="noopener noreferrer">
+                  {PAGE_COPY.helpPhoneDisplay}
                 </a>
               </p>
             </div>
@@ -216,7 +359,7 @@ export default function Main() {
         {/* D. In loving memory */}
         <section id="memory" className={styles.memory} aria-labelledby="memory-title">
           <header className={styles.memory__header}>
-            <h2 id="memory-title" className={styles.memory__title}>In loving memory</h2>
+            <h2 id="memory-title" className={styles.memory__title}>{PAGE_COPY.memoryTitle}</h2>
           </header>
 
           <div className={styles.memory__grid}>
@@ -240,8 +383,8 @@ export default function Main() {
 
       {/* E. Footer */}
       <footer className={styles.footer}>
-        <p className={styles.footer__line}>With love, from the family.</p>
-        <p className={styles.footer__hosts}>Hosted by Chandni, Kirit, Ashok, Anand &amp; Akash</p>
+        <p className={styles.footer__line}>{PAGE_COPY.footerLine}</p>
+        <p className={styles.footer__hosts}>{PAGE_COPY.footerHosts}</p>
       </footer>
     </>
   );
