@@ -10,6 +10,43 @@ import rajviImg from "../../images/rajvi-kirit-shah.jpg";
 const PAGE_TITLE = "Rambhaben Premchand Shah · 100";
 const TARGET_DATE = new Date("2026-12-20T10:00:00+03:00").getTime();
 
+// ==========================================
+// LIVESTREAM TOGGLE (Switch ON / OFF here)
+// ==========================================
+const IS_STREAM_LIVE = false; // Set to `false` for Standby screen, `true` for YouTube Live
+const YOUTUBE_VIDEO_ID = ""; // Replace with your actual YouTube Live ID
+
+const MEMORIAL_PORTRAITS = [
+  {
+    src: premchandImg,
+    width: 1067,
+    height: 1400,
+    alt: "Painted portrait of Premchand Depar Shah",
+    name: "Premchand Depar Shah",
+  },
+  {
+    src: kantilalImg,
+    width: 896,
+    height: 1200,
+    alt: "Portrait of Kantilal Premchand Shah",
+    name: "Kantilal Premchand Shah",
+  },
+  {
+    src: jyoshnaImg,
+    width: 1200,
+    height: 896,
+    alt: "Portrait of Jyoshna Chandrakant Shah",
+    name: "Jyoshna Chandrakant Shah",
+  },
+  {
+    src: rajviImg,
+    width: 1010,
+    height: 1109,
+    alt: "Portrait of Rajvi Kirit Shah in a pink sari",
+    name: "Rajvi Kirit Shah",
+  },
+];
+
 function getTimeRemaining() {
   const diff = TARGET_DATE - Date.now();
   if (diff <= 0) {
@@ -25,6 +62,8 @@ function getTimeRemaining() {
 
 export default function Main() {
   const [timeLeft, setTimeLeft] = useState(getTimeRemaining);
+
+  const showStream = IS_STREAM_LIVE && Boolean(YOUTUBE_VIDEO_ID.trim());
 
   useEffect(() => {
     document.title = PAGE_TITLE;
@@ -51,12 +90,37 @@ export default function Main() {
       <main id="top">
         {/* A. Hero */}
         <section className={styles.hero} aria-labelledby="hero-title">
-          <div className={styles.hero__text}>
-            <p className={styles.eyebrow}>Our grandmother is celebrating her hundredth birthday</p>
-            <h1 id="hero-title" className={styles.hero__name}>
-              Rambhaben
-              <span>Premchand Shah</span>
-            </h1>
+          <div className={styles.hero__left}>
+            <div className={styles.hero__text}>
+              <p className={styles.eyebrow}>Our grandmother is celebrating her hundredth birthday</p>
+              <h1 id="hero-title" className={styles.hero__name}>
+                Rambhaben
+                <span>Premchand Shah</span>
+              </h1>
+            </div>
+
+            <div className={styles.hero__details}>
+              <p className={styles.hero__century}>
+                <span className={styles.hero__numeral}>100</span>
+                <span className={styles.hero__years}>years</span>
+              </p>
+              <p className={styles.hero__motto}>A century of love, strength and inspiration.</p>
+
+              <dl className={styles.facts}>
+                <div>
+                  <dt>Date</dt>
+                  <dd>Sunday, 20 December 2026<br />10:00 EAT onwards</dd>
+                </div>
+                <div>
+                  <dt>Venue</dt>
+                  <dd>The Encore Hotel<br />Nakuru, Kenya</dd>
+                </div>
+              </dl>
+
+              <p className={styles.hero__remembrance}>
+                And remembering Kanti Premchand Shah on his 30th death anniversary.
+              </p>
+            </div>
           </div>
 
           <figure className={styles.hero__portrait}>
@@ -68,29 +132,6 @@ export default function Main() {
               fetchPriority="high"
             />
           </figure>
-
-          <div className={styles.hero__details}>
-            <p className={styles.hero__century}>
-              <span className={styles.hero__numeral}>100</span>
-              <span className={styles.hero__years}>years</span>
-            </p>
-            <p className={styles.hero__motto}>A century of love, strength and inspiration.</p>
-
-            <dl className={styles.facts}>
-              <div>
-                <dt>Date</dt>
-                <dd>Sunday, 20 December 2026<br />10:00 EAT onwards</dd>
-              </div>
-              <div>
-                <dt>Venue</dt>
-                <dd>The Encore Hotel<br />Nakuru, Kenya</dd>
-              </div>
-            </dl>
-
-            <p className={styles.hero__remembrance}>
-              And remembering Kanti Premchand Shah on his 30th death anniversary.
-            </p>
-          </div>
         </section>
 
         {/* B. Countdown */}
@@ -137,26 +178,35 @@ export default function Main() {
               <p className={`${styles.label} ${styles["label--light"]}`}>Livestream</p>
               <h2 id="stream-title" className={styles.stream__title}>Celebrate with&nbsp;us.</h2>
               <p className={styles.stream__body}>
-                The celebration will be broadcast live from The Encore Hotel, Nakuru,
-                on Sunday 20 December 2026 from 10:00 EAT. Wherever you are, you are with us.
+                The celebration will be broadcast live from <strong>The Encore Hotel, Nakuru</strong>,
+                on <strong>Sunday 20 December 2026</strong> from 10:00 EAT. <br></br>Wherever you are, you are with us.
               </p>
             </div>
 
             <div className={styles.stream__stage}>
               <div className={styles.stream__frame} data-stream-frame>
-                <div className={styles.stream__standby} data-stream-standby>
-                  <p className={styles.stream__status}>
-                    <span className={styles.dot} aria-hidden="true"></span>Standby
-                  </p>
-                  <p className={styles["stream__standby-title"]}>
-                    The live stream will appear here, please wait.
-                  </p>
-                </div>
+                {showStream ? (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=0&rel=0`}
+                    title="Rambhaben Premchand Shah 100th Birthday Livestream"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div className={styles.stream__standby} data-stream-standby>
+                    <p className={styles.stream__status}>
+                      <span className={styles.dot} aria-hidden="true"></span>Standby
+                    </p>
+                    <p className={styles["stream__standby-title"]}>
+                      The live stream will appear here, please wait.
+                    </p>
+                  </div>
+                )}
               </div>
               <p className={styles.stream__help}>
-                Having technical difficulties? Message{" "}
+                Having technical difficulties? Message <strong>Vansh Patel</strong> - {" "}
                 <a href="https://wa.me/254748660944" target="_blank" rel="noopener noreferrer">
-                  Vansh Patel, 0748 660 944
+                  0748 660 944
                 </a>
               </p>
             </div>
@@ -170,51 +220,20 @@ export default function Main() {
           </header>
 
           <div className={styles.memory__grid}>
-            <figure className={styles.portrait} style={{ "--ratio": 0.7621 }}>
-              <img
-                src={premchandImg}
-                width="1067"
-                height="1400"
-                loading="lazy"
-                alt="Painted portrait of Premchand Depar Shah"
-              />
-              <figcaption>Premchand Depar Shah</figcaption>
-            </figure>
-
-            <figure className={styles.portrait} style={{ "--ratio": 0.7467 }}>
-              <img
-                src={kantilalImg}
-                width="896"
-                height="1200"
-                loading="lazy"
-                alt="Portrait of Kantilal Premchand Shah"
-              />
-              <figcaption>Kantilal Premchand Shah</figcaption>
-            </figure>
-
-            <span className={styles.memory__break} aria-hidden="true"></span>
-
-            <figure className={styles.portrait} style={{ "--ratio": 1.3393 }}>
-              <img
-                src={jyoshnaImg}
-                width="1200"
-                height="896"
-                loading="lazy"
-                alt="Portrait of Jyoshna Chandrakant Shah"
-              />
-              <figcaption>Jyoshna Chandrakant Shah</figcaption>
-            </figure>
-
-            <figure className={styles.portrait} style={{ "--ratio": 0.9107 }}>
-              <img
-                src={rajviImg}
-                width="1010"
-                height="1109"
-                loading="lazy"
-                alt="Portrait of Rajvi Kirit Shah in a pink sari"
-              />
-              <figcaption>Rajvi Kirit Shah</figcaption>
-            </figure>
+            {MEMORIAL_PORTRAITS.map((person) => (
+              <figure key={person.name} className={styles.portrait}>
+                <div className={styles.portrait__media}>
+                  <img
+                    src={person.src}
+                    width={person.width}
+                    height={person.height}
+                    loading="lazy"
+                    alt={person.alt}
+                  />
+                </div>
+                <figcaption>{person.name}</figcaption>
+              </figure>
+            ))}
           </div>
         </section>
       </main>
