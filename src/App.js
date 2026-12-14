@@ -61,22 +61,6 @@ function setCanonicalUrl(url) {
   link.setAttribute('href', url);
 }
 
-function TributeHtmlPage() {
-  return (
-    <iframe
-      src="/tribute.html"
-      title="Rambhaben Premchand Shah · 100"
-      style={{
-        width: '100%',
-        minHeight: '100vh',
-        height: '100%',
-        border: '0',
-        display: 'block',
-      }}
-    />
-  );
-}
-
 function BroadcastLayout() {
   const { pathname } = useLocation();
 

@@ -45,7 +45,7 @@ const PAGE_COPY = {
   defaultWaitingVideoUrl: "https://vansh.yogisportscomplex.co.ke/videos/waiting-loop.mp4",
   offlineBadgeText: "Offline",
   offlineMessage: "The broadcast is currently offline.",
-  helpPrefix: "Having technical difficulties? Message Vansh Patel -",
+  helpPrefix: "Having technical difficulties? Message",
   helpPhoneDisplay: "0748 660 944",
   helpWhatsAppUrl: "https://wa.me/254748660944",
 
@@ -157,12 +157,21 @@ export default function Main() {
     };
   }, []);
 
-  const standbyBadgeLabel = stream.standby_subtext || PAGE_COPY.defaultStandbyBadge;
-  const standbyMessageLabel = stream.standby_title || PAGE_COPY.defaultStandbyMessage;
+  const isYouTubeLive = stream.stream_mode === "youtube" && Boolean(stream.youtube_video_id);
   const waitingVideoSrc = stream.local_video_url || PAGE_COPY.defaultWaitingVideoUrl;
 
-  function renderStreamStage() {
-    if (stream.stream_mode === "youtube" && stream.youtube_video_id) {
+  const badgeText =
+    stream.stream_mode === "off"
+      ? PAGE_COPY.offlineBadgeText
+      : stream.standby_subtext || PAGE_COPY.defaultStandbyBadge;
+
+  const outsideMessageText =
+    stream.stream_mode === "off"
+      ? PAGE_COPY.offlineMessage
+      : stream.standby_title || PAGE_COPY.defaultStandbyMessage;
+
+  function renderStreamFrameContent() {
+    if (isYouTubeLive) {
       const autoplayParam = stream.autoplay ? "1" : "0";
       return (
         <div className={styles.stream__liveWrap}>
@@ -174,6 +183,7 @@ export default function Main() {
           </div>
           <div className={styles.stream__playerBox}>
             <iframe
+              key={`${stream.youtube_video_id}-${autoplayParam}`}
               src={`https://www.youtube.com/embed/${stream.youtube_video_id}?autoplay=${autoplayParam}&rel=0`}
               title="Rambhaben Premchand Shah 100th Birthday Livestream"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -186,52 +196,21 @@ export default function Main() {
 
     if (stream.stream_mode === "standby_video" && waitingVideoSrc) {
       return (
-        <div className={styles.stream__standbyMedia}>
-          <video
-            className={styles.stream__video}
-            src={waitingVideoSrc}
-            autoPlay
-            loop
-            muted
-            playsInline
-          />
-          <div className={styles.stream__videoScrim} aria-hidden="true"></div>
-          <div className={styles.stream__standby} data-stream-standby>
-            <p className={styles.stream__status}>
-              <span className={styles.dot} aria-hidden="true"></span>
-              {standbyBadgeLabel}
-            </p>
-            <p className={styles["stream__standby-title"]}>
-              {standbyMessageLabel}
-            </p>
-          </div>
-        </div>
-      );
-    }
-
-    if (stream.stream_mode === "off") {
-      return (
-        <div className={styles.stream__standby} data-stream-standby>
-          <p className={styles.stream__status}>
-            <span className={styles.dot} aria-hidden="true"></span>
-            {PAGE_COPY.offlineBadgeText}
-          </p>
-          <p className={styles["stream__standby-title"]}>
-            {PAGE_COPY.offlineMessage}
-          </p>
-        </div>
+        <video
+          key={waitingVideoSrc}
+          className={styles.stream__video}
+          src={waitingVideoSrc}
+          autoPlay
+          loop
+          muted
+          playsInline
+        />
       );
     }
 
     return (
-      <div className={styles.stream__standby} data-stream-standby>
-        <p className={styles.stream__status}>
-          <span className={styles.dot} aria-hidden="true"></span>
-          {standbyBadgeLabel}
-        </p>
-        <p className={styles["stream__standby-title"]}>
-          {standbyMessageLabel}
-        </p>
+      <div className={styles.stream__placeholder}>
+        <p className={styles.stream__placeholderText}>{outsideMessageText}</p>
       </div>
     );
   }
@@ -344,8 +323,21 @@ export default function Main() {
 
             <div className={styles.stream__stage}>
               <div className={styles.stream__frame} data-stream-frame>
-                {renderStreamStage()}
+                {renderStreamFrameContent()}
               </div>
+
+              {!isYouTubeLive && (
+                <div className={styles.stream__outsideCaption} data-stream-standby>
+                  <p className={styles.stream__status}>
+                    <span className={styles.dot} aria-hidden="true"></span>
+                    {badgeText}
+                  </p>
+                  <p className={styles["stream__standby-title"]}>
+                    {outsideMessageText}
+                  </p>
+                </div>
+              )}
+
               <p className={styles.stream__help}>
                 {PAGE_COPY.helpPrefix}{" "}
                 <a href={PAGE_COPY.helpWhatsAppUrl} target="_blank" rel="noopener noreferrer">

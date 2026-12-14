@@ -515,11 +515,6 @@
   border: 0;
 }
 
-.stream__standbyMedia {
-  position: absolute;
-  inset: 0;
-}
-
 .stream__video {
   position: absolute;
   inset: 0;
@@ -529,27 +524,34 @@
   background: #12291f;
 }
 
-.stream__videoScrim {
+.stream__placeholder {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(18, 41, 31, 0.82) 0%,
-    rgba(18, 41, 31, 0.36) 55%,
-    rgba(18, 41, 31, 0.55) 100%
-  );
-  pointer-events: none;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
 }
 
-.stream__standby {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+.stream__placeholderText {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.2;
+  max-width: 24ch;
+  color: var(--ivory);
+}
+
+/* Outside text block below the video/stream frame */
+.stream__outsideCaption {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ivory-rule);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
+  gap: 0.4rem;
   text-align: left;
 }
 
@@ -587,9 +589,8 @@
   font-family: var(--serif);
   font-style: italic;
   font-weight: 300;
-  font-size: clamp(1.35rem, 2.2vw, 2rem);
-  line-height: 1.2;
-  max-width: 24ch;
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+  line-height: 1.25;
   color: var(--ivory);
   text-align: left;
 }
