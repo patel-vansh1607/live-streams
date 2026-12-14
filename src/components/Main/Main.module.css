@@ -543,7 +543,6 @@
   color: var(--ivory);
 }
 
-/* Outside text block below the video/stream frame */
 .stream__outsideCaption {
   margin-top: 1.15rem;
   padding-top: 1rem;
@@ -712,6 +711,7 @@
   }
 
   .hero__portrait {
+    order: -1;
     max-width: 420px;
     justify-self: start;
   }
@@ -745,7 +745,10 @@
   .masthead__mark { font-size: 1.125rem; }
 
   .hero__name span { padding-left: 0.5em; }
-  .hero__portrait { max-width: 100%; }
+  .hero__portrait {
+    order: -1;
+    max-width: 100%;
+  }
 
   .facts {
     grid-template-columns: 1fr;
