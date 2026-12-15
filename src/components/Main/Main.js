@@ -45,7 +45,7 @@ const PAGE_COPY = {
   defaultWaitingVideoUrl: "https://vansh.yogisportscomplex.co.ke/videos/waiting-loop.mp4",
   offlineBadgeText: "Offline",
   offlineMessage: "The broadcast is currently offline.",
-  helpPrefix: "Having technical difficulties? Message",
+  helpPrefix: "Having technical difficulties? Message Vansh Patel -",
   helpPhoneDisplay: "0748 660 944",
   helpWhatsAppUrl: "https://wa.me/254748660944",
 
